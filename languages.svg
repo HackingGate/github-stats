@@ -126,58 +126,61 @@ div.ellipsis {
 <span class="progress">
 <span style="
   background-color: #3572a5; 
-  width: 28.511%;
+  width: 26.199%;
 " class="progress-item"></span><span style="
   background-color: #dea584; 
-  width: 27.884%;
+  width: 25.711%;
 " class="progress-item"></span><span style="
   background-color: #00add8; 
-  width: 18.779%;
+  width: 17.066%;
 " class="progress-item"></span><span style="
   background-color: #3178c6; 
-  width: 16.688%;
-" class="progress-item"></span><span style="
-  background-color: #89e051; 
-  width: 5.007%;
-" class="progress-item"></span><span style="
-  background-color: #ec915c; 
-  width: 0.969%;
+  width: 15.234%;
 " class="progress-item"></span><span style="
   background-color: #f1e05a; 
-  width: 0.685%;
+  width: 8.733%;
+" class="progress-item"></span><span style="
+  background-color: #89e051; 
+  width: 4.551%;
+" class="progress-item"></span><span style="
+  background-color: #ec915c; 
+  width: 0.881%;
 " class="progress-item"></span><span style="
   background-color: #e34c26; 
-  width: 0.504%;
-" class="progress-item"></span><span style="
-  background-color: #563d7c; 
-  width: 0.296%;
-" class="progress-item"></span><span style="
-  background-color: #844fba; 
-  width: 0.222%;
+  width: 0.471%;
 " class="progress-item"></span><span style="
   background-color: #555555; 
-  width: 0.160%;
+  width: 0.404%;
+" class="progress-item"></span><span style="
+  background-color: #563d7c; 
+  width: 0.272%;
+" class="progress-item"></span><span style="
+  background-color: #844fba; 
+  width: 0.202%;
 " class="progress-item"></span><span style="
   background-color: #e38c00; 
-  width: 0.099%;
+  width: 0.090%;
 " class="progress-item"></span><span style="
   background-color: #384d54; 
-  width: 0.078%;
+  width: 0.071%;
 " class="progress-item"></span><span style="
   background-color: #427819; 
-  width: 0.060%;
+  width: 0.056%;
 " class="progress-item"></span><span style="
   background-color: #701516; 
-  width: 0.034%;
+  width: 0.031%;
 " class="progress-item"></span><span style="
   background-color: #012456; 
-  width: 0.012%;
+  width: 0.011%;
+" class="progress-item"></span><span style="
+  background-color: #da3434; 
+  width: 0.008%;
 " class="progress-item"></span><span style="
   background-color: #000; 
-  width: 0.006%;
+  width: 0.005%;
 " class="progress-item"></span><span style="
   background-color: #6866fb; 
-  width: 0.004%;
+  width: 0.003%;
 " class="progress-item"></span><span style="
   background-color: #f05138; 
   width: 0.001%;
@@ -204,7 +207,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Python</span>
-  <span class="percent">28.51%</span>
+  <span class="percent">26.20%</span>
 </li>
 <li>
   <svg 
@@ -220,7 +223,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Rust</span>
-  <span class="percent">27.88%</span>
+  <span class="percent">25.71%</span>
 </li>
 <li>
   <svg 
@@ -236,7 +239,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Go</span>
-  <span class="percent">18.78%</span>
+  <span class="percent">17.07%</span>
 </li>
 <li>
   <svg 
@@ -252,39 +255,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">TypeScript</span>
-  <span class="percent">16.69%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #89e051;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">Shell</span>
-  <span class="percent">5.01%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #ec915c;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">Zig</span>
-  <span class="percent">0.97%</span>
+  <span class="percent">15.23%</span>
 </li>
 <li>
   <svg 
@@ -300,7 +271,39 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">JavaScript</span>
-  <span class="percent">0.69%</span>
+  <span class="percent">8.73%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #89e051;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">Shell</span>
+  <span class="percent">4.55%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #ec915c;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">Zig</span>
+  <span class="percent">0.88%</span>
 </li>
 <li>
   <svg 
@@ -316,39 +319,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">HTML</span>
-  <span class="percent">0.50%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #563d7c;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">CSS</span>
-  <span class="percent">0.30%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #844fba;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">HCL</span>
-  <span class="percent">0.22%</span>
+  <span class="percent">0.47%</span>
 </li>
 <li>
   <svg 
@@ -364,7 +335,39 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">C</span>
-  <span class="percent">0.16%</span>
+  <span class="percent">0.40%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #563d7c;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">CSS</span>
+  <span class="percent">0.27%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #844fba;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">HCL</span>
+  <span class="percent">0.20%</span>
 </li>
 <li>
   <svg 
@@ -380,7 +383,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">SQL</span>
-  <span class="percent">0.10%</span>
+  <span class="percent">0.09%</span>
 </li>
 <li>
   <svg 
@@ -396,7 +399,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Dockerfile</span>
-  <span class="percent">0.08%</span>
+  <span class="percent">0.07%</span>
 </li>
 <li>
   <svg 
@@ -444,6 +447,22 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">PowerShell</span>
+  <span class="percent">0.01%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #da3434;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">CMake</span>
   <span class="percent">0.01%</span>
 </li>
 <li>
