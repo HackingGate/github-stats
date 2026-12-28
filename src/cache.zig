@@ -3,7 +3,7 @@ const contribution_languages = @import("contribution_languages.zig");
 
 pub const ContributionLanguage = contribution_languages.LanguageContribution;
 
-const cache_version = 6;
+const cache_version = 7;
 
 const CacheEntry = struct {
     key: []const u8,
@@ -322,7 +322,7 @@ test "v1 cache loads without contribution languages" {
     ) == null);
 }
 
-test "v5 contribution languages are ignored after generated-path cache bump" {
+test "v6 contribution languages are ignored after gitattributes cache bump" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const path = try std.fmt.allocPrint(
@@ -333,7 +333,7 @@ test "v5 contribution languages are ignored after generated-path cache bump" {
     defer std.testing.allocator.free(path);
     try writeFile(std.testing.io, path,
         \\{
-        \\  "version": 5,
+        \\  "version": 6,
         \\  "entries": [
         \\    {
         \\      "key": "repo-key",
@@ -360,7 +360,7 @@ test "v5 contribution languages are ignored after generated-path cache bump" {
     ) == null);
 }
 
-test "v6 contribution languages round-trip and invalidate on pushedAt change" {
+test "v7 contribution languages round-trip and invalidate on pushedAt change" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const path = try std.fmt.allocPrint(
