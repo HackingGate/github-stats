@@ -72,6 +72,10 @@ The GitHub statistics API returns inaccurate results in some situations:
   contribution repositories are also discovered from commit contribution
   history. The language card is based on your changed lines in detectable
   programming-language files, not the total byte size of each repository.
+  - Files that a repository's `.gitattributes` marks as `linguist-generated`,
+    `linguist-vendored`, or `linguist-documentation` are left out of the
+    language card, but still count toward total lines changed. This needs git
+    2.40 or newer.
   - If you only open an issue on an external repository where you are not a
     collaborator or organization member, it will not show up in the statistics.
 

@@ -210,29 +210,72 @@ fn isIgnoredPath(path: []const u8) bool {
     return false;
 }
 
+pub const PathSet = std.StringHashMapUnmanaged(void);
+
+pub const NumstatEntry = struct {
+    lines_changed: u32,
+    path: []const u8,
+    /// Set when the commit renamed the file.
+    old_path: ?[]const u8 = null,
+};
+
+/// Iterates over the text files in `git log -z --numstat` output. Binary files
+/// have no line counts and are skipped.
+pub const NumstatIterator = struct {
+    fields: std.mem.SplitIterator(u8, .scalar),
+
+    pub fn init(numstat: []const u8) NumstatIterator {
+        return .{ .fields = std.mem.splitScalar(u8, numstat, 0) };
+    }
+
+    pub fn next(self: *NumstatIterator) ?NumstatEntry {
+        while (self.fields.next()) |field| {
+            var columns = std.mem.splitScalar(u8, field, '\t');
+            const additions_text = columns.next() orelse continue;
+            const deletions_text = columns.next() orelse continue;
+            if (columns.peek() == null) continue;
+            var path = columns.rest();
+            var old_path: ?[]const u8 = null;
+            // A rename leaves the path empty, and its old and new paths follow
+            // as separate fields.
+            if (path.len == 0) {
+                old_path = self.fields.next() orelse return null;
+                path = self.fields.next() orelse return null;
+            }
+            const additions = std.fmt.parseUnsigned(u32, additions_text, 10) catch continue;
+            const deletions = std.fmt.parseUnsigned(u32, deletions_text, 10) catch continue;
+            return .{
+                .lines_changed = additions + deletions,
+                .path = path,
+                .old_path = old_path,
+            };
+        }
+        return null;
+    }
+};
+
+/// Tallies `git log -z --numstat` output, leaving out the paths in `excluded`.
+/// The log runs from newest to oldest, so when a file was renamed to an
+/// excluded path, its older name is excluded for the rest of the log.
 pub fn parseNumstat(
     allocator: std.mem.Allocator,
     numstat: []const u8,
+    excluded: PathSet,
 ) ![]LanguageContribution {
     var tally = Tally.init(allocator);
     defer tally.deinit();
+    var skipped = try excluded.clone(allocator);
+    defer skipped.deinit(allocator);
 
-    var lines = std.mem.tokenizeScalar(u8, numstat, '\n');
-    while (lines.next()) |raw_line| {
-        const line = std.mem.trim(u8, raw_line, "\r");
-        var fields = std.mem.splitScalar(u8, line, '\t');
-        const additions_text = fields.next() orelse continue;
-        const deletions_text = fields.next() orelse continue;
-        const path = fields.rest();
-        if (path.len == 0) continue;
-        if (std.mem.eql(u8, additions_text, "-") or
-            std.mem.eql(u8, deletions_text, "-"))
-        {
+    var entries = NumstatIterator.init(numstat);
+    while (entries.next()) |entry| {
+        if (skipped.contains(entry.path)) {
+            if (entry.old_path) |old_path| {
+                try skipped.put(allocator, old_path, {});
+            }
             continue;
         }
-        const additions = std.fmt.parseUnsigned(u32, additions_text, 10) catch continue;
-        const deletions = std.fmt.parseUnsigned(u32, deletions_text, 10) catch continue;
-        try tally.add(path, additions + deletions);
+        try tally.add(entry.path, entry.lines_changed);
     }
 
     return try tally.toOwnedSlice();
@@ -528,7 +571,8 @@ test "raw patch parser ignores file header and no-newline marker lines" {
 test "numstat parser counts additions and deletions by changed file language" {
     const languages = try parseNumstat(
         std.testing.allocator,
-        "10\t2\tsrc/main.zig\n3\t4\tsrc/native.c\n99\t99\tios/Pods/lib/native.cpp\n-\t-\tassets/logo.png\n1\t1\tno_extension\n",
+        "10\t2\tsrc/main.zig\x003\t4\tsrc/native.c\x0099\t99\tios/Pods/lib/native.cpp\x00-\t-\tassets/logo.png\x001\t1\tno_extension\x00",
+        .empty,
     );
     defer {
         for (languages) |language| language.deinit(std.testing.allocator);
@@ -537,6 +581,31 @@ test "numstat parser counts additions and deletions by changed file language" {
     try expectContribution(languages, "Zig", 12);
     try expectContribution(languages, "C", 7);
     try std.testing.expectEqual(@as(usize, 2), languages.len);
+}
+
+test "numstat parser leaves out excluded paths and their older names" {
+    var excluded: PathSet = .empty;
+    defer excluded.deinit(std.testing.allocator);
+    try excluded.put(std.testing.allocator, "catalog/archive.js", {});
+
+    const languages = try parseNumstat(
+        std.testing.allocator,
+        "5\t5\tcatalog/archive.js\x00" ++
+            "1\t0\tcatalog.js\x00" ++
+            "2\t1\t\x00catalog.js\x00catalog/archive.js\x00" ++
+            "900\t0\tcatalog.js\x00" ++
+            "3\t1\t\x00old.js\x00new.js\x00" ++
+            "-\t-\t\x00old.png\x00new.png\x00" ++
+            "7\t0\told.js\x00",
+        excluded,
+    );
+    defer {
+        for (languages) |language| language.deinit(std.testing.allocator);
+        std.testing.allocator.free(languages);
+    }
+    // 1 for a new file that reuses the name, 4 for the rename, and 7 before it
+    try expectContribution(languages, "JavaScript", 12);
+    try std.testing.expectEqual(@as(usize, 1), languages.len);
 }
 
 fn expectContribution(
