@@ -126,52 +126,55 @@ div.ellipsis {
 <span class="progress">
 <span style="
   background-color: #3572a5; 
-  width: 26.199%;
-" class="progress-item"></span><span style="
-  background-color: #dea584; 
-  width: 25.711%;
-" class="progress-item"></span><span style="
-  background-color: #00add8; 
-  width: 17.066%;
-" class="progress-item"></span><span style="
-  background-color: #3178c6; 
-  width: 15.234%;
+  width: 25.703%;
 " class="progress-item"></span><span style="
   background-color: #f1e05a; 
-  width: 8.733%;
+  width: 17.981%;
+" class="progress-item"></span><span style="
+  background-color: #dea584; 
+  width: 17.618%;
+" class="progress-item"></span><span style="
+  background-color: #00add8; 
+  width: 16.506%;
+" class="progress-item"></span><span style="
+  background-color: #3178c6; 
+  width: 15.267%;
 " class="progress-item"></span><span style="
   background-color: #89e051; 
-  width: 4.551%;
+  width: 4.408%;
 " class="progress-item"></span><span style="
   background-color: #ec915c; 
-  width: 0.881%;
+  width: 0.880%;
 " class="progress-item"></span><span style="
   background-color: #e34c26; 
-  width: 0.471%;
+  width: 0.478%;
 " class="progress-item"></span><span style="
   background-color: #555555; 
-  width: 0.404%;
+  width: 0.403%;
 " class="progress-item"></span><span style="
   background-color: #563d7c; 
-  width: 0.272%;
+  width: 0.271%;
 " class="progress-item"></span><span style="
   background-color: #844fba; 
-  width: 0.202%;
+  width: 0.201%;
 " class="progress-item"></span><span style="
   background-color: #e38c00; 
   width: 0.090%;
 " class="progress-item"></span><span style="
   background-color: #384d54; 
-  width: 0.071%;
+  width: 0.063%;
 " class="progress-item"></span><span style="
   background-color: #427819; 
-  width: 0.056%;
+  width: 0.060%;
 " class="progress-item"></span><span style="
   background-color: #701516; 
-  width: 0.031%;
+  width: 0.032%;
 " class="progress-item"></span><span style="
   background-color: #012456; 
   width: 0.011%;
+" class="progress-item"></span><span style="
+  background-color: #000080; 
+  width: 0.008%;
 " class="progress-item"></span><span style="
   background-color: #da3434; 
   width: 0.008%;
@@ -207,55 +210,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Python</span>
-  <span class="percent">26.20%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #dea584;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">Rust</span>
-  <span class="percent">25.71%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #00add8;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">Go</span>
-  <span class="percent">17.07%</span>
-</li>
-<li>
-  <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      class="octicon"
-      style="fill: #3178c6;" 
-      viewBox="0 0 16 16" 
-      version="1.1" 
-      width="16" 
-      height="16"
-  ><path 
-      fill-rule="evenodd" 
-      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
-  ></path></svg>
-  <span class="lang">TypeScript</span>
-  <span class="percent">15.23%</span>
+  <span class="percent">25.70%</span>
 </li>
 <li>
   <svg 
@@ -271,7 +226,55 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">JavaScript</span>
-  <span class="percent">8.73%</span>
+  <span class="percent">17.98%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #dea584;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">Rust</span>
+  <span class="percent">17.62%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #00add8;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">Go</span>
+  <span class="percent">16.51%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #3178c6;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">TypeScript</span>
+  <span class="percent">15.27%</span>
 </li>
 <li>
   <svg 
@@ -287,7 +290,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Shell</span>
-  <span class="percent">4.55%</span>
+  <span class="percent">4.41%</span>
 </li>
 <li>
   <svg 
@@ -319,7 +322,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">HTML</span>
-  <span class="percent">0.47%</span>
+  <span class="percent">0.48%</span>
 </li>
 <li>
   <svg 
@@ -399,7 +402,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Dockerfile</span>
-  <span class="percent">0.07%</span>
+  <span class="percent">0.06%</span>
 </li>
 <li>
   <svg 
@@ -447,6 +450,22 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">PowerShell</span>
+  <span class="percent">0.01%</span>
+</li>
+<li>
+  <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      class="octicon"
+      style="fill: #000080;" 
+      viewBox="0 0 16 16" 
+      version="1.1" 
+      width="16" 
+      height="16"
+  ><path 
+      fill-rule="evenodd" 
+      d="M8 4a4 4 0 100 8 4 4 0 000-8z"
+  ></path></svg>
+  <span class="lang">Lua</span>
   <span class="percent">0.01%</span>
 </li>
 <li>
