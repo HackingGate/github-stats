@@ -27,6 +27,11 @@ jobs:
       with:
         version: 0.16.0
 
+    # A failing test stops the run before any image is published
+    - name: Test
+      run: |
+        zig build test
+
     - name: Build
       run: |
         zig build
