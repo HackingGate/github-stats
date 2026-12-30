@@ -3,7 +3,7 @@ const contribution_languages = @import("contribution_languages.zig");
 
 pub const ContributionLanguage = contribution_languages.LanguageContribution;
 
-const cache_version = 7;
+const cache_version = 8;
 
 const CacheEntry = struct {
     key: []const u8,
@@ -198,16 +198,18 @@ fn load(self: *Self, io: std.Io, path: []const u8) !void {
         return;
     };
 
-    const load_contribution_languages = parsed.version == cache_version;
+    // Lines changed and languages are counted together, so an older cache
+    // keeps neither
+    const current = parsed.version == cache_version;
     try self.entries.ensureTotalCapacity(self.allocator, parsed.entries.len);
     for (parsed.entries) |entry| {
         if (entry.key.len == 0 or entry.pushed_at.len == 0) continue;
         self.entries.appendAssumeCapacity(.{
             .key = try self.allocator.dupe(u8, entry.key),
             .pushed_at = try self.allocator.dupe(u8, entry.pushed_at),
-            .lines_changed = entry.lines_changed,
+            .lines_changed = if (current) entry.lines_changed else null,
             .views = entry.views,
-            .contribution_languages = if (load_contribution_languages)
+            .contribution_languages = if (current)
                 if (entry.contribution_languages) |languages|
                     try contribution_languages.dupeAll(self.allocator, languages)
                 else
@@ -283,7 +285,7 @@ fn writeFile(io: std.Io, path: []const u8, data: []const u8) !void {
     try writer.interface.flush();
 }
 
-test "v1 cache loads without contribution languages" {
+test "v1 cache loads without line counts or contribution languages" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const path = try std.fmt.allocPrint(
@@ -308,9 +310,8 @@ test "v1 cache loads without contribution languages" {
 
     var cache = try Self.init(std.testing.allocator, std.testing.io, path);
     defer cache.deinit();
-    try std.testing.expectEqual(
-        @as(?u32, 42),
-        cache.getLinesChanged("repo-key", "2026-01-01T00:00:00Z"),
+    try std.testing.expect(
+        cache.getLinesChanged("repo-key", "2026-01-01T00:00:00Z") == null,
     );
     try std.testing.expectEqual(
         @as(?u32, 7),
@@ -322,7 +323,7 @@ test "v1 cache loads without contribution languages" {
     ) == null);
 }
 
-test "v6 contribution languages are ignored after gitattributes cache bump" {
+test "line counts and languages from an older cache version are ignored" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const path = try std.fmt.allocPrint(
@@ -350,9 +351,12 @@ test "v6 contribution languages are ignored after gitattributes cache bump" {
 
     var cache = try Self.init(std.testing.allocator, std.testing.io, path);
     defer cache.deinit();
+    try std.testing.expect(
+        cache.getLinesChanged("repo-key", "2026-01-01T00:00:00Z") == null,
+    );
     try std.testing.expectEqual(
-        @as(?u32, 42),
-        cache.getLinesChanged("repo-key", "2026-01-01T00:00:00Z"),
+        @as(?u32, 7),
+        cache.getViews("repo-key", "2026-01-01T00:00:00Z"),
     );
     try std.testing.expect(cache.getContributionLanguages(
         "repo-key",
@@ -360,7 +364,7 @@ test "v6 contribution languages are ignored after gitattributes cache bump" {
     ) == null);
 }
 
-test "v7 contribution languages round-trip and invalidate on pushedAt change" {
+test "contribution languages round-trip and invalidate on pushedAt change" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const path = try std.fmt.allocPrint(

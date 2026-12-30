@@ -4,7 +4,10 @@ const contribution_languages = @import("contribution_languages.zig");
 pub const LanguageContribution = contribution_languages.LanguageContribution;
 
 pub const ContributionStats = struct {
+    /// Lines changed in the files that count, in any language or none.
     lines_changed: u32,
+    /// Lines changed in the files that `.gitattributes` leaves out.
+    excluded_lines: u32,
     languages: []LanguageContribution,
 
     pub fn deinit(self: ContributionStats, allocator: std.mem.Allocator) void {
@@ -42,31 +45,6 @@ pub fn currentCommit(gpa: std.mem.Allocator, io: std.Io) ![]const u8 {
         .argv = &.{ "git", "rev-parse", "HEAD" },
     });
     return try gpa.dupe(u8, run.stdout[0..8]);
-}
-
-pub fn getLinesChanged(
-    gpa: std.mem.Allocator,
-    io: std.Io,
-    login: []const u8,
-    token: []const u8,
-    repo: []const u8,
-    emails: []const []const u8,
-) !u32 {
-    const stats = try getContributionStats(gpa, io, login, token, repo, emails);
-    defer stats.deinit(gpa);
-    return stats.lines_changed;
-}
-
-pub fn getContributionLanguages(
-    gpa: std.mem.Allocator,
-    io: std.Io,
-    login: []const u8,
-    token: []const u8,
-    repo: []const u8,
-    emails: []const []const u8,
-) ![]LanguageContribution {
-    const stats = try getContributionStats(gpa, io, login, token, repo, emails);
-    return stats.languages;
 }
 
 pub fn getContributionStats(
@@ -147,20 +125,22 @@ fn contributionStatsFromRepoPath(
         else => return error.LogFailed,
     }
 
-    const lines_changed = countChangedLines(log.stdout);
     const excluded = try excludedPaths(allocator, io, repo_path, log.stdout);
+    const totals = try contribution_languages.countLines(allocator, log.stdout, excluded);
     const languages = try contribution_languages.parseNumstat(gpa, log.stdout, excluded);
     errdefer {
         for (languages) |language| language.deinit(gpa);
         gpa.free(languages);
     }
     return .{
-        .lines_changed = lines_changed,
+        .lines_changed = totals.counted,
+        .excluded_lines = totals.excluded,
         .languages = languages,
     };
 }
 
-// Files with any of these attributes are left out of GitHub's language totals
+// Files with any of these attributes are left out of GitHub's language totals,
+// and of the lines changed and the language card here
 // https://github.com/github-linguist/linguist/blob/main/docs/overrides.md
 const excluding_attributes = [_][]const u8{
     "linguist-generated",
@@ -169,7 +149,8 @@ const excluding_attributes = [_][]const u8{
 };
 
 /// Finds the paths in the log that the repository's current `.gitattributes`
-/// files leave out of its language totals. The result is allocated in `arena`
+/// files leave out of its language totals, whether or not the path has a
+/// detectable language. The result is allocated in `arena`
 /// and may point into `numstat`.
 fn excludedPaths(
     arena: std.mem.Allocator,
@@ -180,7 +161,6 @@ fn excludedPaths(
     var paths: contribution_languages.PathSet = .empty;
     var entries = contribution_languages.NumstatIterator.init(numstat);
     while (entries.next()) |entry| {
-        if (contribution_languages.classifyPath(entry.path) == null) continue;
         try paths.put(arena, entry.path, {});
     }
 
@@ -230,13 +210,6 @@ fn excludedPaths(
         }
     }
     return excluded;
-}
-
-fn countChangedLines(numstat: []const u8) u32 {
-    var lines_changed: u32 = 0;
-    var entries = contribution_languages.NumstatIterator.init(numstat);
-    while (entries.next()) |entry| lines_changed += entry.lines_changed;
-    return lines_changed;
 }
 
 fn buildAuthorPatterns(
@@ -438,19 +411,13 @@ test "git integration leaves out files that .gitattributes excludes" {
         &.{"selected@example.com"},
     );
     defer stats.deinit(std.testing.allocator);
-    try std.testing.expectEqual(@as(u32, 11), stats.lines_changed);
+    // Counted: app.js 1, catalog/hand.js 2, .gitattributes 3. Left out:
+    // catalog/archive.js 3 under its older name, lib.py 2.
+    try std.testing.expectEqual(@as(u32, 6), stats.lines_changed);
+    try std.testing.expectEqual(@as(u32, 5), stats.excluded_lines);
     try std.testing.expectEqual(@as(usize, 1), stats.languages.len);
     try std.testing.expectEqualStrings("JavaScript", stats.languages[0].name);
     try std.testing.expectEqual(@as(u32, 3), stats.languages[0].lines_changed);
-}
-
-test "numstat line totals include unclassified text files" {
-    try std.testing.expectEqual(
-        @as(u32, 15),
-        countChangedLines(
-            "10\t2\tsrc/main.zig\x003\t0\tREADME.md\x00-\t-\tassets/logo.png\x00",
-        ),
-    );
 }
 
 test "author patterns include login and GitHub noreply variants" {
