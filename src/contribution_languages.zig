@@ -281,6 +281,37 @@ pub fn parseNumstat(
     return try tally.toOwnedSlice();
 }
 
+pub const LineTotals = struct {
+    counted: u32 = 0,
+    excluded: u32 = 0,
+};
+
+/// Totals the lines in `git log -z --numstat` output, in files of any language
+/// or none, apart from the lines in the paths in `excluded`. Older names of
+/// excluded paths are excluded as in `parseNumstat`.
+pub fn countLines(
+    allocator: std.mem.Allocator,
+    numstat: []const u8,
+    excluded: PathSet,
+) !LineTotals {
+    var skipped = try excluded.clone(allocator);
+    defer skipped.deinit(allocator);
+
+    var totals: LineTotals = .{};
+    var entries = NumstatIterator.init(numstat);
+    while (entries.next()) |entry| {
+        if (skipped.contains(entry.path)) {
+            if (entry.old_path) |old_path| {
+                try skipped.put(allocator, old_path, {});
+            }
+            totals.excluded +|= entry.lines_changed;
+            continue;
+        }
+        totals.counted +|= entry.lines_changed;
+    }
+    return totals;
+}
+
 fn parsePatch(
     allocator: std.mem.Allocator,
     patch: []const u8,
@@ -606,6 +637,23 @@ test "numstat parser leaves out excluded paths and their older names" {
     // 1 for a new file that reuses the name, 4 for the rename, and 7 before it
     try expectContribution(languages, "JavaScript", 12);
     try std.testing.expectEqual(@as(usize, 1), languages.len);
+}
+
+test "line totals count files without a language and split out excluded paths" {
+    var excluded: PathSet = .empty;
+    defer excluded.deinit(std.testing.allocator);
+    try excluded.put(std.testing.allocator, "data/story.csv", {});
+
+    const totals = try countLines(
+        std.testing.allocator,
+        "10\t2\tsrc/main.zig\x003\t0\tREADME.md\x00-\t-\tassets/logo.png\x00" ++
+            "400\t100\tdata/story.csv\x00" ++
+            "0\t0\t\x00story.csv\x00data/story.csv\x00" ++
+            "900\t0\tstory.csv\x00",
+        excluded,
+    );
+    try std.testing.expectEqual(@as(u32, 15), totals.counted);
+    try std.testing.expectEqual(@as(u32, 1400), totals.excluded);
 }
 
 fn expectContribution(

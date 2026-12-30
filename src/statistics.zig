@@ -1293,7 +1293,7 @@ fn getContributionLanguages(
             "Cloning {s} to get contribution languages...",
             .{repo.name},
         );
-        repo.contribution_languages = git.getContributionLanguages(
+        const maybe_stats: ?git.ContributionStats = git.getContributionStats(
             allocator,
             io,
             self.user,
@@ -1304,15 +1304,41 @@ fn getContributionLanguages(
             error.GitNotInstalled,
             error.CloneFailed,
             error.LogFailed,
-            => empty: {
+            => null: {
                 std.log.warn(
                     "Could not get contribution languages for {s}: {s}",
                     .{ repo.name, @errorName(e) },
                 );
-                break :empty try allocator.alloc(ContributionLanguage, 0);
+                break :null null;
             },
             else => return e,
         };
+        if (maybe_stats) |stats| {
+            repo.contribution_languages = stats.languages;
+            // The total came from GitHub, which counts every file. Take off
+            // the lines in files that .gitattributes leaves out.
+            if (stats.excluded_lines > 0) {
+                repo.lines_changed -|= stats.excluded_lines;
+                std.log.info(
+                    "Left out {d} generated line{s} in {s}",
+                    .{
+                        stats.excluded_lines,
+                        if (stats.excluded_lines != 1) "s" else "",
+                        repo.name,
+                    },
+                );
+                try cache.putLinesChanged(
+                    repo.cache_key,
+                    repo.pushed_at,
+                    repo.lines_changed,
+                );
+            }
+        } else {
+            // Not cached, so that the next run clones again and the generated
+            // lines still come off the total
+            repo.contribution_languages = try allocator.alloc(ContributionLanguage, 0);
+            continue;
+        }
         try cache.putContributionLanguages(
             repo.cache_key,
             repo.pushed_at,
