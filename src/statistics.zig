@@ -1334,7 +1334,10 @@ fn getContributionLanguages(
                 );
             }
         } else {
+            // Not cached, so that the next run clones again and the generated
+            // lines still come off the total
             repo.contribution_languages = try allocator.alloc(ContributionLanguage, 0);
+            continue;
         }
         try cache.putContributionLanguages(
             repo.cache_key,
