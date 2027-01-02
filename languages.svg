@@ -126,19 +126,19 @@ div.ellipsis {
 <span class="progress">
 <span style="
   background-color: #3572a5; 
-  width: 32.373%;
+  width: 32.377%;
 " class="progress-item"></span><span style="
   background-color: #dea584; 
-  width: 21.916%;
+  width: 21.927%;
 " class="progress-item"></span><span style="
   background-color: #00add8; 
-  width: 19.666%;
+  width: 19.659%;
 " class="progress-item"></span><span style="
   background-color: #3178c6; 
-  width: 17.916%;
+  width: 17.909%;
 " class="progress-item"></span><span style="
   background-color: #89e051; 
-  width: 5.268%;
+  width: 5.267%;
 " class="progress-item"></span><span style="
   background-color: #ec915c; 
   width: 1.048%;
@@ -147,7 +147,7 @@ div.ellipsis {
   width: 0.553%;
 " class="progress-item"></span><span style="
   background-color: #563d7c; 
-  width: 0.331%;
+  width: 0.330%;
 " class="progress-item"></span><span style="
   background-color: #844fba; 
   width: 0.240%;
@@ -168,7 +168,7 @@ div.ellipsis {
   width: 0.068%;
 " class="progress-item"></span><span style="
   background-color: #701516; 
-  width: 0.044%;
+  width: 0.045%;
 " class="progress-item"></span><span style="
   background-color: #012456; 
   width: 0.013%;
@@ -207,7 +207,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Python</span>
-  <span class="percent">32.37%</span>
+  <span class="percent">32.38%</span>
 </li>
 <li>
   <svg 
@@ -223,7 +223,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Rust</span>
-  <span class="percent">21.92%</span>
+  <span class="percent">21.93%</span>
 </li>
 <li>
   <svg 
@@ -239,7 +239,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">Go</span>
-  <span class="percent">19.67%</span>
+  <span class="percent">19.66%</span>
 </li>
 <li>
   <svg 
@@ -255,7 +255,7 @@ div.ellipsis {
       d="M8 4a4 4 0 100 8 4 4 0 000-8z"
   ></path></svg>
   <span class="lang">TypeScript</span>
-  <span class="percent">17.92%</span>
+  <span class="percent">17.91%</span>
 </li>
 <li>
   <svg 
